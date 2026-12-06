@@ -1,3 +1,35 @@
+# QA Lab
+
+I created QA Lab to learn how to build a test automation framework from scratch and use it to answer a practical question: after I change an application, how do I know it still works? The lab spans two repositories. This fork contains the application I deploy and modify. The companion repository contains the Playwright framework I’m building in TypeScript. [QA Lab test framework](https://github.com/darmungandr-coder/QaLabFramework)
+
+## Why I chose InvenTree
+
+InvenTree is an open-source inventory system with a browser interface and a Python/Django REST API. A single stock receipt gives me a concrete test case: if I receive five units of a part, does its available quantity increase by five in both the UI and the API? Working in my own fork lets me extend that workflow, deliberately introduce a regression, and see whether the tests catch it.
+
+## What I’m practicing
+
+The framework already runs UI and API smoke checks, including loading the login form and calling the system health endpoint. It also exercises login and dashboard behavior. Page objects describe interactions with the application, and a shared fixture signs in a test user for scenarios that need one.
+
+I plan to use the same inventory workflows to practice Python by preparing data through the API, measure response times and error rates under load with k6, and deploy the application on Linux with Docker Compose. The CI/CD goal is to run smoke checks on pull requests and again after deployment so I can trace a failure back to the change that caused it.
+
+## Run the lab tests
+
+Start InvenTree and make sure the web interface is reachable at `http://localhost:8000`, the address used by the framework. For application setup, see the [InvenTree deployment guide](docs/docs/start/index.md).
+
+With Node.js and npm installed, clone the framework and run the smoke checks:
+
+```bash
+git clone https://github.com/darmungandr-coder/QaLabFramework.git
+cd QaLabFramework
+npm ci
+npx playwright install chromium
+npm run test:smoke
+```
+
+Run `npm test` from the same directory for the full suite. For signed-in scenarios, set `INVENTREE_USERNAME` and `INVENTREE_PASSWORD` for a lab account in the environment or in the framework’s local `.env.local` file. Playwright skips scenarios that use the sign-in fixture when those credentials are missing.
+
+## Upstream InvenTree project
+
 <div align="center">
   <img src="assets/images/logo/inventree.png" alt="InvenTree logo" width="200" height="auto" />
   <h1>InvenTree</h1>
